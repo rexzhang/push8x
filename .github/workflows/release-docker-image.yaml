@@ -1,11 +1,13 @@
 # https://gist.github.com/rexzhang/47a5b0e7baa8101bbfdef50c990e5337
 #
+# 20260326
+#
 # Repository variables:
-# - https://github.com/rexzhang/...repos.../settings/variables/actions
+# - https://github.com/<repos>/settings/variables/actions
 # - DOCKERHUB_REPOSITORY
 # - DOCKERHUB_USERNAME
 # Repository secrets:
-# - https://github.com/rexzhang/...repos.../settings/secrets/actions
+# - https://github.com/<repos>/settings/secrets/actions
 # - DOCKERHUB_TOKEN
 
 name: Release Docker Image to DockerHub/GHCR

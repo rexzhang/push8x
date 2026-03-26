@@ -18,11 +18,17 @@ WIP:
         ✔ 直接在 smtpd 接口上支持认证 @done(26-03-02 23:01)
         ✔ 支持 startls 部署 @done(26-03-05 12:05)
     ☐ Sender
-        ☐ 发送失败后重新发送 @high
+        ☐ 发送失败后重新发送 @high @delay
     ☐ sender.blackhole
         ✔ 完善为 debug 工具 @done(26-03-03 21:57)
-    ☐ sender.webhook !TODO!
+    ☐ sender.webhook @high
         ☐ 待设计
+        ☐ 是否要支持 GET 方法? 进而支持基于 基于 URL 的参数传递(这个其实在模版 to_value 中已经实现)
+        ✔ 模版定义 to_value @done(26-03-11 21:54)
+        ☐ 模版定义 request.headers
+            - 使用字典映射?
+            - 定义到哪里??
+        ☐ 模版定义 request.body
     ☐ sender.smtp
         ✔ 支持邮件发送的回落 @done(26-02-14 15:12)
     ☐ sender.apprise
@@ -40,7 +46,7 @@ WIP:
     ☐ Worker
         ✔ 清理代码 @done(26-03-10 16:02)
     ☐ logger
-        ☐ 全链路日志整理
+        ☐ 全链路日志整理 @high
         ☐ 更完善的基于配置的日志开关
 
 backlog:

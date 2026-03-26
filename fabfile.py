@@ -169,12 +169,11 @@ class DeployValue:
 DV = DeployValue()
 
 
-def docker_build(c):
+def docker_build(c, image_version: str):
     print("build docker image...")
-    from push8x import __version__
 
     c.run(
-        f"{_DOCKER_BUILD} --build-arg IMAGE_VERSION=v{__version__} -t {DV.DOCKER_IMAGE_FULL_NAME} ."
+        f"{_DOCKER_BUILD} --build-arg IMAGE_VERSION={image_version} -t {DV.DOCKER_IMAGE_FULL_NAME} ."
     )
     c.run("docker image prune -f")
 
@@ -183,8 +182,10 @@ def docker_build(c):
 
 @task
 def build(c):
+    from push8x import __version__
+
     docker_pull_base_image(c)
-    docker_build(c)
+    docker_build(c, __version__)
 
 
 def run_restart_script(c):

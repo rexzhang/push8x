@@ -84,6 +84,7 @@ class ReceiverWebhook(ReceiverAbc):
     def type(self) -> ReceiverType:
         return ReceiverType.WEBHOOK
 
+    # accounts/endpoints
     accounts: list[ReceiverWebhookAccount] = field(default_factory=list)
 
 
