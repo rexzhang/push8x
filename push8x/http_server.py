@@ -5,7 +5,7 @@ from httptools import HttpParserError, HttpRequestParser, parse_url
 from loguru import logger
 
 from .config import Config
-from .constans import HttpServerResponse, MsgQueue
+from .constans import HttpServerResponse, HttpServerResponseUptime, MsgQueue
 from .receiver.smtpd import ReceiverSmtpdHttpAuth
 from .receiver.webhook import ReceiverWebhookAuth, parse_webhook_request_body
 from .worker import worker_guardian
@@ -15,6 +15,8 @@ class HttpServerProtocol(asyncio.Protocol):
     url: bytes
     headers: dict[str, str]
     body: bytearray
+
+    _http_server_response_uptime = HttpServerResponseUptime()
 
     def __init__(
         self,
@@ -60,6 +62,9 @@ class HttpServerProtocol(asyncio.Protocol):
         paths: list[bytes] = parse_url(self.url).path.strip(b"/").split(b"/")
 
         match method, paths:
+            case HTTPMethod.GET | HTTPMethod.HEAD, [b"ping"]:
+                response = self._http_server_response_uptime
+
             case HTTPMethod.GET, [b"api"]:
                 response = HttpServerResponse(HTTPStatus.OK)
 

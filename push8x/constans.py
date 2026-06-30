@@ -35,6 +35,17 @@ class HttpServerResponse:
         return b"\r\n".join([status_line] + headers) + b"\r\n\r\n" + self.body
 
 
+@dataclass
+class HttpServerResponseUptime:
+    bytes = (
+        b"HTTP/1.1 200 OK\r\n"
+        # b"Server: Push8X/1.0\r\n"
+        b"Content-Type: text/plain\r\n"
+        b"Connection: close\r\n"
+        b"\r\n"
+    )
+
+
 class ReceiverType(Enum):
     WEBHOOK = "webhook"
     SMTPD = "smtpd"
