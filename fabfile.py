@@ -48,24 +48,24 @@ class EnvValue:
         return json.dumps(self.data, indent=2)
 
 
-def say_it(message: str):
+def say_it(message: str) -> None:
     print(message)
     _c.run(f"say {message}")
 
 
 @task
-def env_prd(c):
+def env_prd(c: Connection) -> None:
     DV.switch_env_prd()
 
 
 @task
-def docker_pull_base_image(c):
+def docker_pull_base_image(c: Connection) -> None:
     c.run(f"{_DOCKER_PULL} {DV.DOCKER_BASE_IMAGE_TAG}")
     print("pull docker base image finished.")
 
 
 @task
-def docker_push_image(c):
+def docker_push_image(c: Connection) -> None:
     print("push docker image to register...")
 
     c.run(f"docker push {DV.DOCKER_IMAGE_FULL_NAME}")
@@ -73,13 +73,13 @@ def docker_push_image(c):
 
 
 @task
-def docker_pull_image(c):
+def docker_pull_image(c: Connection) -> None:
     c.run(f"{_DOCKER_PULL} {DV.DOCKER_IMAGE_FULL_NAME}")
     say_it("pull image finished.")
 
 
 @task
-def docker_send_image(c):
+def docker_send_image(c: Connection) -> None:
     print("send docker image to deploy server...")
     c.run(
         f'docker save {DV.DOCKER_IMAGE_FULL_NAME} | zstd -19 -c | ssh {DV.DEPLOY_SSH_USER}@{DV.DEPLOY_SSH_HOST} -p {DV.DEPLOY_SSH_PORT} "zstd -d -c | docker load"'
@@ -87,7 +87,9 @@ def docker_send_image(c):
     say_it("send image finished")
 
 
-def _recreate_container(c, container_name: str, docker_run_cmd: str):
+def _recreate_container(
+    c: Connection, container_name: str, docker_run_cmd: str
+) -> None:
     c.run(f"docker container stop {container_name}", warn=True)
     c.run(f"docker container rm {container_name}", warn=True)
     c.run(f"cd {DV.DEPLOY_WORK_PATH} && {docker_run_cmd}")
@@ -97,7 +99,7 @@ def _recreate_container(c, container_name: str, docker_run_cmd: str):
 
 @dataclass
 class DeployValue:
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
 
         self._env_value = EnvValue()
@@ -162,14 +164,14 @@ class DeployValue:
     CONTAINER_GID = 1000
     CONTAINER_UID = 1000
 
-    def switch_env_prd(self):
+    def switch_env_prd(self) -> None:
         self.DEPLOY_STAGE = "prd"
 
 
 DV = DeployValue()
 
 
-def docker_build(c, image_version: str):
+def docker_build(c: Connection, image_version: str) -> None:
     print("build docker image...")
 
     c.run(
@@ -181,19 +183,19 @@ def docker_build(c, image_version: str):
 
 
 @task
-def build(c):
+def build(c: Connection) -> None:
     from push8x import __version__
 
     docker_pull_base_image(c)
     docker_build(c, __version__)
 
 
-def run_restart_script(c):
+def run_restart_script(c: Connection) -> None:
     c.run(f"cd {DV.DEPLOY_WORK_PATH} && ./UpdateContainer.sh")
 
 
 @task
-def deploy(c):
+def deploy(c: Connection) -> None:
     conn = Connection(
         host=DV.DEPLOY_SSH_HOST, port=DV.DEPLOY_SSH_PORT, user=DV.DEPLOY_SSH_USER
     )

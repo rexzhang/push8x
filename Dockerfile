@@ -13,9 +13,9 @@ ENV SMTPD_LISTEN_PORT="8025"
 ENV CONFIG_FILENAME="/etc/push8x.toml"
 
 RUN if [ "$IMAGE_BUILD_ENV" = "rex" ]; then echo "Change depends" \
+    && sed -i 's/dl-cdn.alpinelinux.org/mirrors.ustc.edu.cn/g' /etc/apk/repositories \
     && pip config set global.index-url https://proxpi.h.rexzhang.com/index/ \
     && pip config set install.trusted-host proxpi.h.rexzhang.com \
-    && sed -i 's/dl-cdn.alpinelinux.org/mirrors.tuna.tsinghua.edu.cn/g' /etc/apk/repositories \
     ; fi
 
 COPY requirements.d /app/requirements.d
