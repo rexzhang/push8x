@@ -1,0 +1,21 @@
+# Deployment config template.
+# Copy to deploy.toml (not committed) and fill in real values:
+#   cp deploy.toml.example deploy.toml
+
+[registry]
+host = "registry.example.com"
+namespace = "example"
+image = "push8x"
+
+[env.dev]
+ssh_host = "dev.example.com"
+ssh_port = 22
+ssh_user = "user"
+workpath = "~/apps/push8x"
+# known_hosts = "ignore"    # disable host key validation (optional)
+
+[env.prd]
+ssh_host = "prd.example.com"
+ssh_port = 22
+ssh_user = "user"
+workpath = "~/apps/push8x"

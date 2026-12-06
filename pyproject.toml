@@ -50,7 +50,7 @@ profile = "black"
 
 [tool.mypy]
 python_version = "3.12"
-files = ["push8x/"]
+files = ["push8x/", "deploy.py"]
 
 strict = true
 strict_bytes = true
