@@ -31,11 +31,11 @@ jobs:
     steps:
       - name: Checkout repository
         # https://github.com/actions/checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install Cosign
         # https://github.com/sigstore/cosign-installer
-        uses: sigstore/cosign-installer@v4.1.0
+        uses: sigstore/cosign-installer@v4.1.4
 
       # Extract metadata (tags, labels) for Docker
       # https://github.com/docker/metadata-action
@@ -52,7 +52,7 @@ jobs:
 
       - name: Set up QEMU
         # https://github.com/docker/setup-qemu-action
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
         with:
           platforms: all
 
